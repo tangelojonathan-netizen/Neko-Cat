@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Neko Controls">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Neko Controls</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--surface:#1b1d22;--surface2:#24272e;--surface3:#30343d;--text:#f4f5f7;--muted:#a6aab3;--line:#343840;--blue:#79aaff;--orange:#ffad57;--pink:#ff79a9;--green:#8bd6a3;--purple:#c2a0ff;--radius:22px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.app{max-width:760px;margin:auto;min-height:100svh;padding:calc(14px + env(safe-area-inset-top)) 17px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 1px 18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:#282b33;font-size:24px}.brand h1{font-size:19px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.4px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:15px;background:var(--surface);display:grid;place-items:center;font-size:17px;cursor:pointer}
+.tabs{display:flex;gap:5px;padding:5px;background:#191b20;border:1px solid var(--line);border-radius:17px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);border-radius:12px;padding:10px 5px;font-size:13px;font-weight:650;cursor:pointer}.tab.active{background:#343944;color:#fff}
+.page[hidden]{display:none!important}
+.hero{padding:8px 3px 18px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.4px;font-weight:750}.hero h2{font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-1px;margin:8px 0}.hero p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 18px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-head h3{font-size:14px;margin:0;font-weight:700}.section-head small{color:var(--muted);font-size:11px}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.control{position:relative;text-align:left;min-height:150px;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:15px;cursor:pointer;transition:background .18s,border-color .18s,transform .12s;overflow:hidden}
+.control:active{transform:scale(.985)}.control.on{background:#202a26;border-color:#49785d}
+.control .symbol{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:17px;background:#292d35}
+.control[data-kind="water"] .symbol{color:var(--blue);background:#202b3b}.control[data-kind="food"] .symbol{color:var(--orange);background:#36291e}.control[data-kind="toy"] .symbol{color:var(--pink);background:#382431}
+.control strong{display:block;font-size:16px;font-weight:650}.control .sub{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.state{position:absolute;right:14px;top:14px;border-radius:99px;background:#30343d;color:#bfc3cb;padding:4px 8px;font-size:10px;font-weight:750}.on .state{background:#294b37;color:#a6edbb}
+.progress{height:5px;border-radius:99px;background:#3a3e47;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+.tip{color:var(--muted);font-size:11px;margin:9px 3px 0}
+.primary{border:0;border-radius:15px;background:#d9e6ff;color:#172235;padding:13px 16px;font-weight:750;cursor:pointer}.secondary{border:1px solid var(--line);border-radius:15px;background:var(--surface2);padding:12px 15px;font-weight:650;cursor:pointer}.wide{width:100%}.action-row{display:flex;gap:9px;margin-top:14px}.action-row>*{flex:1}
+.callout{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid var(--line);background:#191b20;border-radius:17px;margin-top:17px}.callout .emoji{font-size:22px}.callout b{display:block;font-size:13px}.callout p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:13px}
+.cat-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:12px 5px;text-align:center;min-width:0}
+.cat-avatar{width:66px;height:66px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;font-size:35px;position:relative}
+.cat-avatar:after{content:"";position:absolute;width:26px;height:4px;border-radius:4px;background:var(--collar);top:32px;left:20px}
+.cat-card b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cat-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.empty{grid-column:1/-1;border:1px dashed #444a55;border-radius:18px;padding:28px 16px;text-align:center;color:var(--muted)}.empty .big{font-size:30px;margin-bottom:8px}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:var(--surface);padding:7px 12px;color:var(--muted);font-size:11px}.filter.active{background:#343944;color:#fff}
+.notice-list{display:grid;gap:9px;margin-top:12px}.notice{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px}.notice-icon{width:38px;height:38px;border-radius:13px;background:#2c3038;display:grid;place-items:center;font-size:19px;flex:none}.notice b{display:block;font-size:13px}.notice p{margin:3px 0 0;color:var(--muted);font-size:12px}.notice time{margin-left:auto;color:#858b96;font-size:10px;white-space:nowrap}
+.settings{display:grid;gap:10px}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.setting b{display:block;font-size:13px}.setting small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.switch{appearance:none;width:46px;height:27px;border-radius:99px;background:#484d57;position:relative;cursor:pointer;flex:none;transition:.2s}.switch:after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch:checked{background:#548c68}.switch:checked:after{left:22px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8edf5;color:#1a2029;padding:11px 16px;border-radius:99px;font-size:13px;font-weight:650;box-shadow:0 8px 30px #0008;transition:.25s;max-width:90vw;text-align:center;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{background:#202329;color:var(--text);border:1px solid var(--line);border-radius:22px;width:min(420px,calc(100% - 32px));padding:20px}dialog::backdrop{background:#000a}dialog h3{margin:0 0 8px}dialog p{color:var(--muted);font-size:13px}.dialog-actions{display:flex;gap:8px;margin-top:18px}.dialog-actions button{flex:1}
+footer{text-align:center;color:#737985;font-size:10px;margin:28px 0 4px}
+@media(min-width:620px){.control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.control{min-height:166px}.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body><div class="app">
+<header>
+ <div class="brand"><div class="logo">🐈</div><div><h1>Neko Controls</h1><p>Android-inspired cat collector</p></div></div>
+ <div class="top-actions"><button class="icon-btn" aria-label="Settings" onclick="showPage('settings')">⚙</button></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+ <button class="tab active" id="tab-controls" onclick="showPage('controls')">Controls</button>
+ <button class="tab" id="tab-cats" onclick="showPage('cats')">Cats <span id="catTabCount"></span></button>
+ <button class="tab" id="tab-notices" onclick="showPage('notices')">Notices <span id="noticeTabCount"></span></button>
+</nav>
+<section class="page" id="page-controls">
+ <div class="hero"><div class="eyebrow">YOUR LITTLE CAT CORNER</div><h2>Cat Controls</h2><p>Set up the things cats love. Visitors may show up when your controls are ready.</p></div>
+ <div class="stats">
+  <div class="stat"><span>Cats collected</span><b id="stat-cats">0</b></div>
+  <div class="stat"><span>Garden visits</span><b id="stat-visits">0</b></div>
+  <div class="stat"><span>Food portions</span><b id="stat-food">3</b></div>
+ </div>
+ <div class="section-head"><h3>OTHERS</h3><small>Tap a card to use it</small></div>
+ <div class="control-grid">
+  <button class="control" data-kind="water" onclick="useControl('water')"><span class="state" id="water-state">EMPTY</span><span class="symbol">♧</span><strong>Water bubbler</strong><span class="sub" id="water-sub">Swipe or tap to fill</span><div class="progress"><i id="water-progress"></i></div><span class="tip">Hold and swipe upward to fill</span></button>
+  <button class="control" data-kind="food" onclick="useControl('food')"><span class="state" id="food-state">EMPTY</span><span class="symbol">▱</span><strong>Food bowl</strong><span class="sub" id="food-sub">Tap to refill</span><div class="progress"><i id="food-progress"></i></div><span class="tip">Tap to add a portion</span></button>
+  <button class="control" data-kind="toy" onclick="useControl('toy')"><span class="state" id="toy-state">IDLE</span><span class="symbol">◉</span><strong>Toy</strong><span class="sub" id="toy-sub">Tap to play</span><div class="progress"><i id="toy-progress"></i></div><span class="tip">Tap to activate the toy</span></button>
+ </div>
+ <div class="action-row"><button class="primary" onclick="attractCat()">Find cats</button><button class="secondary" onclick="showPage('notices')">View notices</button></div>
+ <div class="callout"><span class="emoji">💡</span><div><b>How it works</b><p>Fill the bubbler, add food, or activate the toy. Different combinations attract different cats. Your collection and notices are saved on this device.</p></div></div>
+</section>
+<section class="page" id="page-cats" hidden>
+ <div class="hero"><div class="eyebrow">YOUR COLLECTION</div><h2>Collected cats</h2><p>Meet every cat that has visited your controls.</p></div>
+ <div class="stats"><div class="stat"><span>Discovered</span><b id="book-found">0</b></div><div class="stat"><span>Available</span><b>12</b></div><div class="stat"><span>Completion</span><b id="book-percent">0%</b></div></div>
+ <div class="filters"><button class="filter active" onclick="filterCats('all',this)">All cats</button><button class="filter" onclick="filterCats('common',this)">Common</button><button class="filter" onclick="filterCats('rare',this)">Rare</button></div>
+ <div class="cat-grid" id="cat-grid"></div>
+</section>
+<section class="page" id="page-notices" hidden>
+ <div class="hero"><div class="eyebrow">RECENT ACTIVITY</div><h2>Notifications</h2><p>Little updates from your cat corner.</p></div>
+ <div class="action-row"><button class="secondary" onclick="requestNotifications()">Enable device notifications</button><button class="secondary" onclick="clearNotices()">Clear history</button></div>
+ <div class="notice-list" id="notice-list"></div>
+</section>
+<section class="page" id="page-settings" hidden>
+ <div class="hero"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p>Adjust your Neko Controls experience.</p></div>
+ <div class="settings">
+  <div class="setting"><div><b>Sound effects</b><small>Play a soft tone for cat visits</small></div><input class="switch" id="sound-toggle" type="checkbox" checked onchange="setPref('sound',this.checked)"></div>
+  <div class="setting"><div><b>Visit reminders</b><small>Show a reminder while the game is open</small></div><input class="switch" id="reminder-toggle" type="checkbox" checked onchange="setPref('reminders',this.checked)"></div>
+  <div class="setting"><div><b>Browser notifications</b><small>Ask iOS/Safari for permission</small></div><button class="secondary" onclick="requestNotifications()">Enable</button></div>
+  <button class="secondary wide" onclick="exportSave()">Export save file</button>
+  <button class="secondary wide" onclick="document.getElementById('import-file').click()">Import save file</button><input id="import-file" type="file" accept="application/json" hidden onchange="importSave(event)">
+  <button class="secondary wide" style="border-color:#74434b;color:#ff9da9" onclick="confirmReset()">Reset all game data</button>
+ </div>
+ <div class="callout"><span class="emoji">📱</span><div><b>iPhone note</b><p>For an app-like experience, host this folder on HTTPS, open it in Safari, tap Share → Add to Home Screen. Background lock-screen push notifications need a push server; this version includes in-game notices and foreground browser notifications where supported.</p></div></div>
+</section>
+<footer>NEKO CONTROLS · Local save · Fan-made mini game</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="reset-dialog"><h3>Reset your game?</h3><p>This removes your collected cats, controls, and notification history from this browser. This cannot be undone unless you exported a save.</p><div class="dialog-actions"><button class="secondary" onclick="document.getElementById('reset-dialog').close()">Cancel</button><button class="primary" onclick="resetAll()">Reset game</button></div></dialog>
+<script>
+const CATS=[
+ {id:101,name:'Mallow',emoji:'🐈',color:'#b88d7d',collar:'#74c58c',rarity:'common',likes:['water','food']},
+ {id:204,name:'Pepper',emoji:'🐈‍⬛',color:'#85858d',collar:'#e87575',rarity:'common',likes:['toy']},
+ {id:319,name:'Biscuit',emoji:'🐱',color:'#c79c83',collar:'#e6c36e',rarity:'common',likes:['food']},
+ {id:476,name:'Taffy',emoji:'🐈',color:'#c58f79',collar:'#73b9e8',rarity:'common',likes:['water','toy']},
+ {id:419,name:'Cinder',emoji:'🐈‍⬛',color:'#9b8279',collar:'#e87575',rarity:'common',likes:['food','toy']},
+ {id:845,name:'Mochi',emoji:'😺',color:'#d2a88e',collar:'#9bd7a4',rarity:'common',likes:['water','food']},
+ {id:444,name:'Sunny',emoji:'🐈',color:'#d6a58e',collar:'#e9d47c',rarity:'rare',likes:['food','water','toy']},
+ {id:151,name:'Bluebell',emoji:'🐱',color:'#a6c6df',collar:'#8eb5f0',rarity:'rare',likes:['water']},
+ {id:442,name:'Latte',emoji:'🐈',color:'#cda58e',collar:'#f0d4bd',rarity:'common',likes:['food']},
+ {id:470,name:'Toffee',emoji:'🐈',color:'#b98d77',collar:'#e2b18a',rarity:'common',likes:['toy']},
+ {id:719,name:'Snowdrop',emoji:'🐈',color:'#e8e3c6',collar:'#d5d5d5',rarity:'rare',likes:['water','toy']},
+ {id:599,name:'Marmalade',emoji:'😺',color:'#d28a32',collar:'#f2cf75',rarity:'rare',likes:['food','toy']}
+];
+const DEFAULT={food:3,water:0,toy:0,found:[],visits:0,notices:[],prefs:{sound:true,reminders:true},lastVisit:0};
+let game=load();
+function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem('nekoControlsSave')||'{}'),prefs:{...DEFAULT.prefs,...(JSON.parse(localStorage.getItem('nekoControlsSave')||'{}').prefs||{})}}}catch(e){return structuredClone(DEFAULT)}}
+function save(){try{localStorage.setItem('nekoControlsSave',JSON.stringify(game))}catch(e){toast('Could not save. Check Safari storage settings.')}render()}
+function $(id){return document.getElementById(id)}
+function toast(msg){let el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
+function showPage(page){['controls','cats','notices','settings'].forEach(p=>{$('page-'+p).hidden=p!==page;let t=$('tab-'+p);if(t)t.classList.toggle('active',p===page)});if(page==='cats')renderCats();if(page==='notices')renderNotices();window.scrollTo({top:0,behavior:'smooth'})}
+function useControl(kind){
+ if(kind==='water'){game.water=game.water>=100?0:Math.min(100,game.water+25);notify(game.water?'💧':'♧',game.water?'Water bubbler filled':'Water bubbler emptied',game.water?`Water level is ${game.water}%.`:'The bubbler is empty.');}
+ if(kind==='food'){if(game.food>=5){toast('Food bowl is full (5 portions).');return}game.food=Math.min(5,game.food+1);notify('🍽️','Food bowl refilled',`There are ${game.food} portions ready.`)}
+ if(kind==='toy'){game.toy=game.toy>0?0:1;notify('🧶',game.toy?'Toy activated':'Toy put away',game.toy?'A playful toy is ready for visitors.':'The toy is resting.')}
+ save();if(navigator.vibrate)navigator.vibrate(18);
+}
+let waterStart=null;
+document.querySelector('[data-kind="water"]').addEventListener('touchstart',e=>{waterStart=e.touches[0].clientY},{passive:true});
+document.querySelector('[data-kind="water"]').addEventListener('touchend',e=>{if(waterStart!==null){let dy=waterStart-e.changedTouches[0].clientY;if(dy>20){game.water=Math.min(100,game.water+Math.max(25,Math.round(dy/2)));notify('💧','Water bubbler filled',`Water level is ${game.water}%.`);save()}waterStart=null}},{passive:true});
+function attractCat(){
+ const active=[];if(game.water>0)active.push('water');if(game.food>0)active.push('food');if(game.toy>0)active.push('toy');
+ if(!active.length){notify('🐾','No cats yet','Fill the bubbler, add food, or activate the toy first.');save();toast('Set up at least one cat control first.');return}
+ let pool=CATS.filter(c=>c.likes.some(x=>active.includes(x))&&!game.found.includes(c.id));
+ if(!pool.length)pool=CATS.filter(c=>c.likes.some(x=>active.includes(x)));
+ let rarePool=pool.filter(c=>c.rarity==='rare');let pick=(rarePool.length&&Math.random()<.22)?rarePool[Math.floor(Math.random()*rarePool.length)]:pool[Math.floor(Math.random()*pool.length)];
+ const isNew=!game.found.includes(pick.id);
+ if(isNew)game.found.push(pick.id);
+ game.visits++;game.lastVisit=Date.now();
+ if(game.food>0)game.food=Math.max(0,game.food-1);
+ if(game.water>0)game.water=Math.max(0,game.water-15);
+ notify(isNew?'🐱':'🐾',isNew?'A new cat appeared!':`${pick.name} visited again`,isNew?`${pick.name} (#${pick.id}) joined your collection${pick.rarity==='rare'?' — rare visitor!':'!'}`:`${pick.name} came back for another visit.`);
+ if(game.prefs.sound)playTone();
+ save();showPage('cats');toast(isNew?`${pick.name} joined your collection!`:`${pick.name} visited again!`);
+}
+function notify(icon,title,body){
+ let time=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ game.notices.unshift({id:Date.now()+Math.random(),icon,title,body,time});game.notices=game.notices.slice(0,40);
+ if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState==='visible'){try{new Notification(title,{body,tag:'neko-'+Date.now()})}catch(e){}}
+}
+function render(){
+ $('stat-cats').textContent=game.found.length;$('stat-visits').textContent=game.visits;$('stat-food').textContent=game.food;
+ $('catTabCount').textContent=game.found.length?`(${game.found.length})`:'';$('noticeTabCount').textContent=game.notices.length?`(${game.notices.length})`:'';
+ ['water','food','toy'].forEach(k=>{
+  let val=game[k],on=k==='water'?val>0:k==='food'?val>0:val>0;
+  let card=document.querySelector(`[data-kind="${k}"]`);card.classList.toggle('on',on);
+  $(k+'-state').textContent=k==='water'?(val?'FILLED':'EMPTY'):k==='food'?(val?'READY':'EMPTY'):(val?'ACTIVE':'IDLE');
+  $(k+'-sub').textContent=k==='water'?`${val}% full`:k==='food'?`${val} portion${val===1?'':'s'} available`:val?'Play mode active':'Tap to activate';
+  $(k+'-progress').style.width=(k==='water'?val:k==='food'?val/5*100:val*100)+'%';
+ });
+ $('book-found').textContent=game.found.length;$('book-percent').textContent=Math.round(game.found.length/CATS.length*100)+'%';
+ if($('page-cats')&&!$('page-cats').hidden)renderCats();if($('page-notices')&&!$('page-notices').hidden)renderNotices();
+ $('sound-toggle').checked=!!game.prefs.sound;$('reminder-toggle').checked=!!game.prefs.reminders;
+}
+let currentFilter='all';
+function filterCats(f,btn){currentFilter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderCats()}
+function renderCats(){
+ let found=CATS.filter(c=>game.found.includes(c.id)).filter(c=>currentFilter==='all'||c.rarity===currentFilter);
+ $('cat-grid').innerHTML=found.length?found.map(c=>`<div class="cat-card"><div class="cat-avatar" style="background:${c.color};--collar:${c.collar}">${c.emoji}</div><b>Cat #${c.id}</b><small>${c.name} · ${c.rarity==='rare'?'Rare':'Common'}</small></div>`).join(''):`<div class="empty"><div class="big">🐈</div><b>No cats found yet</b><p>Use the controls to invite your first visitor.</p></div>`;
+}
+function renderNotices(){
+ $('notice-list').innerHTML=game.notices.length?game.notices.map(n=>`<article class="notice"><div class="notice-icon">${n.icon}</div><div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div><time>${n.time}</time></article>`).join(''):'<div class="empty"><div class="big">🔔</div><b>No notifications yet</b><p>Updates will appear here when cats visit or controls change.</p></div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clearNotices(){game.notices=[];save();toast('Notification history cleared.')}
+function setPref(k,v){game.prefs[k]=v;save();toast('Preference saved.')}
+async function requestNotifications(){
+ if(!('Notification'in window)){toast('This browser does not support notifications.');return}
+ if(!window.isSecureContext){toast('Notifications require a secure HTTPS website.');return}
+ try{let p=await Notification.requestPermission();toast(p==='granted'?'Notifications enabled.':'Notification permission not granted.')}catch(e){toast('Could not request permission in this browser.')}
+}
+function playTone(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=660;gain.gain.setValueAtTime(.07,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);osc.start();osc.stop(ctx.currentTime+.23);osc.onended=()=>ctx.close()}catch(e){}}
+function exportSave(){let blob=new Blob([JSON.stringify(game,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neko-controls-save.json';a.click();URL.revokeObjectURL(a.href);toast('Save file exported.')}
+function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data.found)||typeof data.food!=='number')throw Error();game={...DEFAULT,...data,prefs:{...DEFAULT.prefs,...data.prefs}};save();toast('Save imported!')}catch(err){toast('That save file is not valid.')}};r.readAsText(f);e.target.value=''}
+function confirmReset(){$('reset-dialog').showModal()}
+function resetAll(){$('reset-dialog').close();game=JSON.parse(JSON.stringify(DEFAULT));save();showPage('controls');toast('Game reset. Start a new collection!')}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
